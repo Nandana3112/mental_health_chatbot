@@ -17,6 +17,7 @@
 
 ### Prerequisites
 - Python 3.7+
+- LM Studio running on http://localhost:1234 (for LLM functionality)
 - Recommended: Create and activate a virtual environment
 
 ### Installation
@@ -25,20 +26,30 @@ Clone the repository:
 git clone https://github.com/Nandana3112/mental_health_chatbot.git
 cd mental_health_chatbot
 ```
-Install dependencies (if requirements.txt is provided):
+
+#### Option 1: Automated Setup (Recommended)
+Run the setup script:
 ```bash
-pip install -r req.txt
+bash setup.sh
+```
+
+#### Option 2: Manual Setup
+Install dependencies:
+```bash
+pip install -r app/req.txt
 ```
 
 ### Usage
-Run the backend first
+1. **Start LM Studio**: Ensure LM Studio is running on http://localhost:1234
+2. **Run the backend**:
 ```bash
 uvicorn app.main:app --reload
 ```
-And then the frontend in another terminal
+3. **Run the frontend** (in another terminal):
 ```bash
-streamlit run app.py
+streamlit run frontend/app.py
 ```
+4. Open your browser to the Streamlit URL (usually http://localhost:8501)
 
 ## Example Conversation
 ```

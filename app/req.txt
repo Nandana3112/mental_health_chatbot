@@ -4,3 +4,7 @@ transformers
 torch
 openai
 pydantic
+requests
+streamlit
+gtts
+streamlit-webrtc

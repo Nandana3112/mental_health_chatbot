@@ -25,9 +25,9 @@ Clone the repository:
 git clone https://github.com/Nandana3112/mental_health_chatbot.git
 cd mental_health_chatbot
 ```
-Install dependencies (if requirements.txt is provided):
+Install dependencies:
 ```bash
-pip install -r req.txt
+pip install -r app/req.txt
 ```
 
 ### Usage
@@ -37,7 +37,7 @@ uvicorn app.main:app --reload
 ```
 And then the frontend in another terminal
 ```bash
-streamlit run app.py
+streamlit run frontend/app.py
 ```
 
 ## Example Conversation

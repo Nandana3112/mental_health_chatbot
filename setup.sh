@@ -21,13 +21,17 @@ source venv/bin/activate
 
 # Install dependencies
 echo "Installing dependencies..."
-pip install -r app/req.txt
+if ! pip install -r app/req.txt; then
+    echo "Error: Failed to install dependencies."
+    exit 1
+fi
 
 echo ""
 echo "Setup complete!"
 echo ""
 echo "To run the application:"
-echo "1. Start the backend: uvicorn app.main:app --reload"
-echo "2. In another terminal, start the frontend: streamlit run frontend/app.py"
+echo "1. Activate the virtual environment: source venv/bin/activate"
+echo "2. Start the backend: uvicorn app.main:app --reload"
+echo "3. In another terminal, activate venv and start the frontend: streamlit run frontend/app.py"
 echo ""
 echo "Note: Make sure LM Studio is running on http://localhost:1234 for LLM functionality."

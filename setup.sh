@@ -15,13 +15,9 @@ if [ ! -d "venv" ]; then
     python3 -m venv venv
 fi
 
-# Activate virtual environment
-echo "Activating virtual environment..."
-source venv/bin/activate
-
-# Install dependencies
+# Install dependencies using the venv's pip directly
 echo "Installing dependencies..."
-if ! pip install -r app/req.txt; then
+if ! ./venv/bin/pip install -r app/req.txt; then
     echo "Error: Failed to install dependencies."
     exit 1
 fi

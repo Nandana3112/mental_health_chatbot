@@ -7,6 +7,8 @@
 - **Conversational Support:** Engage users in natural, supportive dialogue about mental health topics.
 - **Resource Suggestions:** Provide links and information to external mental health resources.
 - **Crisis Awareness:** Detect keywords or phrases indicating distress and escalate or suggest professional help if needed.
+- **Voice Input:** Record a message, which is turned into text locally with Whisper. You can check the text before sending it.
+- **Voice Output:** Replies can be read aloud (uses Google Text-to-Speech, so reply text is sent to Google).
 - **Privacy Respect:** Does not store personal user data; designed with confidentiality in mind.
 
 ## Tech Stack
@@ -16,7 +18,8 @@
 ## Getting Started
 
 ### Prerequisites
-- Python 3.7+
+- Python 3.10+
+- [LM Studio](https://lmstudio.ai) with a model loaded and its local server running on port 1234
 - Recommended: Create and activate a virtual environment
 
 ### Installation
@@ -25,9 +28,9 @@ Clone the repository:
 git clone https://github.com/Nandana3112/mental_health_chatbot.git
 cd mental_health_chatbot
 ```
-Install dependencies (if requirements.txt is provided):
+Install dependencies :
 ```bash
-pip install -r req.txt
+pip install -r app/req.txt
 ```
 
 ### Usage
@@ -37,7 +40,7 @@ uvicorn app.main:app --reload
 ```
 And then the frontend in another terminal
 ```bash
-streamlit run app.py
+streamlit run frontend/app.py
 ```
 
 ## Example Conversation

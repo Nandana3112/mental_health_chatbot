@@ -2,8 +2,9 @@ import streamlit as st
 import requests
 import tempfile
 from gtts import gTTS
-from streamlit_webrtc import webrtc_streamer, AudioProcessorBase
 import time
+
+from voice import transcribe
 
 # ------- Custom CSS for improved alignment, bubbles, and readability -------
 st.markdown("""
@@ -155,16 +156,34 @@ if "audio_enabled" not in st.session_state:
 if "input_message" not in st.session_state:
     st.session_state.input_message = ""
 
+# A new key after each message resets the text box and the recorder
+if "input_key_counter" not in st.session_state:
+    st.session_state.input_key_counter = 0
+if "last_recording" not in st.session_state:
+    st.session_state.last_recording = None
+input_key = f"input_message_{st.session_state.input_key_counter}"
+
 # -------- Voice input (microphone) --------
 st.markdown('<span class="input-label">🎤 Voice Input:</span>', unsafe_allow_html=True)
-class MyAudioProcessor(AudioProcessorBase):
-    def __init__(self):
-        self.last_audio = None
-    def recv(self, frame):
-        self.last_audio = frame
-        return frame
+recording = st.audio_input(
+    "Record your message",
+    key=f"recording_{st.session_state.input_key_counter}",
+    label_visibility="collapsed"
+)
 
-audio_ctx = webrtc_streamer(key="audio", audio_processor_factory=MyAudioProcessor)
+# Turn each new recording into text once and put it in the message box
+if recording is not None and recording.file_id != st.session_state.last_recording:
+    st.session_state.last_recording = recording.file_id
+    try:
+        with st.spinner("Turning your voice into text..."):
+            spoken_text = transcribe(recording.getvalue())
+        if spoken_text:
+            st.session_state[input_key] = spoken_text
+        else:
+            st.warning("I couldn't hear any speech. Please try again or type your message.")
+    except Exception as e:
+        print("Voice input error:", e)
+        st.error("Voice input isn't working right now. Please type your message.")
 
 def animated_typing(text, delay=0.015):
     bot_area = st.empty()
@@ -203,11 +222,6 @@ for i, turn in enumerate(st.session_state.history):
 
 # Always show input box
 st.markdown('<span class="input-label">You:</span>', unsafe_allow_html=True)
-
-# The trick: use a unique key for input each time to reset the box
-if "input_key_counter" not in st.session_state:
-    st.session_state.input_key_counter = 0
-input_key = f"input_message_{st.session_state.input_key_counter}"
 
 user_message = st.text_input(
     "Type your message",
@@ -265,8 +279,8 @@ st.markdown("""
     <hr>
     <div class="audio-tip" style="text-align:center;">
         <b>💡 Tip:</b> Try sharing how you feel or ask for coping strategies, relaxation, or grounding exercises.<br>
-        <b>🎤</b> Use your voice for input.<br>
+        <b>🎤</b> Record your message, check the text, then press Send.<br>
         <b>🔊</b> Click speaker to enable/disable bot audio reply.
     </div>
 """, unsafe_allow_html=True)
-st.markdown('</div>', unsafe_allow_html=True)  # Close chat-container
+st.markdown('</div>', unsafe_allow_html=True)  # Close chat-container

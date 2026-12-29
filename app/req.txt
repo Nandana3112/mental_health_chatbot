@@ -4,3 +4,7 @@ transformers
 torch
 openai
 pydantic
+requests
+streamlit>=1.40
+gtts
+faster-whisper
